@@ -1,0 +1,33 @@
+{
+  "manifest_version": 3,
+  "name": "Open with PDFMacro",
+  "version": "0.2.0",
+  "description": "Save any web page as a PDF that looks just like it, or open a PDF from the web in PDFMacro. Everything happens on your own device.",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "Save this page as PDF (or open this PDF) in PDFMacro"
+  },
+  "permissions": ["contextMenus", "activeTab", "scripting"],
+  "optional_host_permissions": ["*://*/*"],
+  "host_permissions": [
+    "https://pdfmacro.com/*",
+    "https://www.pdfmacro.com/*",
+    "file:///*"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["https://pdfmacro.com/*", "https://www.pdfmacro.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

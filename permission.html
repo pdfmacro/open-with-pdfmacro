@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Open in PDFMacro</title>
+<style>
+  :root { color-scheme: light dark; }
+  body {
+    margin: 0; min-height: 100vh; display: grid; place-items: center;
+    background: #0e0f13; color: #e8eaf0;
+    font: 15px/1.55 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  main { max-width: 32rem; padding: 2rem; }
+  h1 { font-size: 1.25rem; margin: 0 0 .75rem; font-weight: 650; }
+  p { margin: 0 0 1rem; color: #aab2c5; }
+  .origin {
+    display: block; margin: 1rem 0; padding: .7rem .9rem;
+    background: #171922; border: 1px solid #262a38; border-radius: 8px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 13px; color: #e8eaf0; word-break: break-all;
+    user-select: all;
+  }
+  ol { margin: 0 0 1rem; padding-left: 1.2rem; color: #aab2c5; }
+  ol li { margin-bottom: .4rem; }
+  ol li strong { color: #e8eaf0; font-weight: 600; }
+  button {
+    font: inherit; font-weight: 600; padding: .6rem 1.1rem; border-radius: 8px;
+    border: 0; background: #3986e4; color: #fff; cursor: pointer;
+  }
+  button.secondary { background: transparent; color: #aab2c5; border: 1px solid #262a38; }
+  .row { display: flex; gap: .6rem; align-items: center; margin-top: 1.25rem; }
+  .note { font-size: 13px; color: #7d8699; margin-top: 1.25rem; }
+  .err { color: #ff8a80; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <!-- Cross-origin: one site, asked for at the moment of use. -->
+  <section id="site-mode" hidden>
+    <h1>Allow PDFMacro to read this PDF?</h1>
+    <p>To open this file, the extension needs permission to download it from:</p>
+    <code class="origin" id="origin">…</code>
+    <p>
+      The file is downloaded and handed straight to PDFMacro in your browser,
+      where it is edited on your device. The extension does not send it
+      anywhere, and asks for one site at a time rather than for every site you
+      visit.
+    </p>
+    <div class="row">
+      <button id="allow">Allow and open</button>
+      <button id="cancel" class="secondary">Cancel</button>
+    </div>
+  </section>
+
+  <!-- Local files: Chrome gates these behind a switch only the user can flip. -->
+  <section id="file-mode" hidden>
+    <h1>Let PDFMacro open files from your computer</h1>
+    <p>
+      Chrome keeps local file access behind a switch that only you can turn on —
+      an extension is not allowed to ask for it. It is a one-time step:
+    </p>
+    <ol>
+      <li>Open <strong>chrome://extensions</strong> (copy the address below)</li>
+      <li>Find <strong>Open with PDFMacro</strong> and click <strong>Details</strong></li>
+      <li>Turn on <strong>Allow access to file URLs</strong></li>
+      <li>Come back here and press <strong>Try again</strong></li>
+    </ol>
+    <code class="origin" id="ext-url">chrome://extensions</code>
+    <p class="note">
+      Until you turn that on, the extension cannot read a single file on your
+      computer — the setting is off by default, and turning it off again revokes
+      the access immediately.
+    </p>
+    <div class="row">
+      <button id="retry">Try again</button>
+      <button id="cancel-file" class="secondary">Cancel</button>
+    </div>
+  </section>
+
+  <p class="note" id="note"></p>
+</main>
+<script src="permission.js"></script>
+</body>
+</html>
